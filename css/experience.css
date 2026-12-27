@@ -1151,6 +1151,8 @@ html.assess-open {
 }
 
 .assess {
+  /* Sin zoom por doble toque al elegir opciones rápido en el móvil */
+  touch-action: manipulation;
   width: 100%;
   max-width: none;
   height: 100%;
@@ -1515,7 +1517,8 @@ html.assess-open {
   border-radius: 14px;
   background: rgba(255, 250, 240, 0.6);
   color: var(--forest);
-  font-size: 14px;
+  /* 16px como mínimo: por debajo, Safari en iPhone hace zoom al enfocar el campo */
+  font-size: 16px;
   resize: vertical;
   transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
