@@ -1627,18 +1627,23 @@ body.menu-open .menu-toggle span:last-child {
 }
 
 .orbit__annotation--one {
-  top: 11%;
-  left: 25%;
+  top: 10%;
+  left: 18%;
 }
 
 .orbit__annotation--two {
-  top: 47%;
-  right: 0;
+  top: 10%;
+  right: 18%;
 }
 
 .orbit__annotation--three {
-  bottom: 8%;
-  left: 29%;
+  bottom: 10%;
+  left: 18%;
+}
+
+.orbit__annotation--four {
+  right: 18%;
+  bottom: 10%;
 }
 
 .orbit-wrap__caption {
@@ -1654,11 +1659,31 @@ body.menu-open .menu-toggle span:last-child {
   text-transform: uppercase;
 }
 
+.method__steps-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(66px, 9vw, 130px);
+  margin-bottom: clamp(28px, 3.2vw, 48px);
+  color: var(--ink-faint);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.method__steps-kicker__line {
+  width: clamp(24px, 3vw, 42px);
+  height: 1px;
+  background: var(--line);
+}
+
 .method__steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: clamp(30px, 4.5vw, 72px);
-  margin-top: clamp(66px, 9vw, 130px);
+  margin-top: 0;
 }
 
 .method__steps li {
@@ -2131,6 +2156,10 @@ a.contact-row:hover .contact-row__arrow {
   transition-delay: 180ms;
 }
 
+.js .reveal[data-reveal-delay="270"] {
+  transition-delay: 270ms;
+}
+
 /* ---------- Keyframes ---------- */
 
 @keyframes lineReveal {
@@ -2278,6 +2307,11 @@ a.contact-row:hover .contact-row__arrow {
   .orbit-wrap {
     width: min(100%, 560px);
     margin: 0 auto;
+  }
+
+  .method__steps {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: clamp(40px, 6vw, 64px);
   }
 
   .faq__grid {
@@ -2444,10 +2478,15 @@ a.contact-row:hover .contact-row__arrow {
     margin-top: 28px;
   }
 
+  .method__steps-kicker {
+    margin-top: 60px;
+    margin-bottom: 24px;
+  }
+
   .method__steps {
     grid-template-columns: 1fr;
     gap: 0;
-    margin-top: 60px;
+    margin-top: 0;
   }
 
   .method__steps li {
@@ -2747,17 +2786,23 @@ a.contact-row:hover .contact-row__arrow {
   }
 
   .orbit__annotation--one {
-    top: 9%;
-    left: 17%;
+    top: 8%;
+    left: 12%;
   }
 
   .orbit__annotation--two {
-    right: 0;
+    top: 8%;
+    right: 12%;
   }
 
   .orbit__annotation--three {
     bottom: 6%;
-    left: 18%;
+    left: 12%;
+  }
+
+  .orbit__annotation--four {
+    right: 12%;
+    bottom: 6%;
   }
 
   .orbit-wrap__caption {

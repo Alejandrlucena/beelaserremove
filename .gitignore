@@ -10,3 +10,7 @@ desktop.ini
 # Archivos temporales
 *.log
 *.tmp
+
+# Servidor local de previsualización
+serve.py
+serve.bat

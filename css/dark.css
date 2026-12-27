@@ -1,0 +1,252 @@
+/* =========================================================
+   BEE LÁSER REMOVE — modo oscuro automático
+   Se activa con html[data-theme="dark"] (interruptor o sistema).
+   El verde corporativo (#152d1a) y la abeja se mantienen:
+   las secciones claras pasan a un verde muy profundo y las
+   oscuras conservan el verde de marca.
+   ========================================================= */
+
+html[data-theme="dark"] {
+  --night: #0a170d;
+  --ink-muted: rgba(243, 229, 201, 0.74);
+  --ink-faint: rgba(243, 229, 201, 0.56);
+  --line: rgba(243, 229, 201, 0.16);
+  --line-soft: rgba(243, 229, 201, 0.09);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background: var(--night);
+  color: var(--cream);
+}
+
+html[data-theme="dark"] body::before {
+  background:
+    radial-gradient(circle at 82% 7%, rgba(53, 102, 62, 0.28), transparent 38%),
+    radial-gradient(circle at 9% 48%, rgba(201, 166, 107, 0.06), transparent 33%),
+    var(--night);
+}
+
+html[data-theme="dark"] ::selection {
+  background: var(--cream);
+  color: var(--forest);
+}
+
+html[data-theme="dark"] .grain {
+  mix-blend-mode: screen;
+  opacity: 0.035;
+}
+
+html[data-theme="dark"] .skip-link {
+  background: var(--forest);
+  color: var(--cream);
+}
+
+/* Cabecera y logotipo */
+html[data-theme="dark"] .site-header.is-scrolled {
+  background: rgba(10, 23, 13, 0.82);
+  color: var(--cream);
+}
+
+html[data-theme="dark"] .brand__logo--ink {
+  opacity: 0;
+}
+
+html[data-theme="dark"] .brand__logo--cream {
+  opacity: 1;
+}
+
+html[data-theme="dark"] .scroll-progress {
+  background: var(--cream);
+}
+
+html[data-theme="dark"] .header-cta {
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .site-header.is-scrolled .header-cta:hover,
+html[data-theme="dark"] .header-cta:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--forest);
+}
+
+html[data-theme="dark"] .menu-toggle span {
+  background: var(--cream);
+}
+
+/* Botones */
+html[data-theme="dark"] .button--primary {
+  background: var(--cream);
+  color: var(--forest);
+}
+
+html[data-theme="dark"] .button--primary:hover {
+  background: var(--cream-bright);
+}
+
+html[data-theme="dark"] .button--primary .button__icon {
+  background: rgba(21, 45, 26, 0.1);
+}
+
+html[data-theme="dark"] .button--outline {
+  border-color: var(--line);
+  color: var(--cream);
+}
+
+html[data-theme="dark"] .button--outline .button__icon {
+  background: rgba(243, 229, 201, 0.08);
+}
+
+html[data-theme="dark"] .button--outline:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--forest);
+}
+
+html[data-theme="dark"] .button--outline:hover .button__icon {
+  background: rgba(21, 45, 26, 0.09);
+}
+
+/* Hero */
+html[data-theme="dark"] .hero__aura {
+  background: radial-gradient(circle, rgba(53, 102, 62, 0.45) 0%, rgba(53, 102, 62, 0) 70%);
+}
+
+html[data-theme="dark"] .orb__halo {
+  background: radial-gradient(circle, rgba(243, 229, 201, 0.14), rgba(243, 229, 201, 0) 70%);
+}
+
+html[data-theme="dark"] .manifesto__copy .manifesto__lead,
+html[data-theme="dark"] .star-mark {
+  color: var(--cream);
+}
+
+/* Secciones verdes: un punto más claras para separarse del fondo */
+html[data-theme="dark"] .section--dark,
+html[data-theme="dark"] .marquee {
+  background: var(--forest);
+}
+
+html[data-theme="dark"] .marquee::before {
+  background: linear-gradient(to right, var(--forest), transparent);
+}
+
+html[data-theme="dark"] .marquee::after {
+  background: linear-gradient(to left, var(--forest), transparent);
+}
+
+html[data-theme="dark"] .site-footer {
+  background: #07110a;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Diagrama orbital del método */
+html[data-theme="dark"] .orbit__ring--one { border-color: rgba(243, 229, 201, 0.3); }
+html[data-theme="dark"] .orbit__ring--two { border-color: rgba(243, 229, 201, 0.22); }
+html[data-theme="dark"] .orbit__ring--three { border-color: rgba(243, 229, 201, 0.14); }
+
+html[data-theme="dark"] .orbit__satellite {
+  background: var(--cream);
+  box-shadow: 0 0 0 7px rgba(243, 229, 201, 0.08);
+}
+
+html[data-theme="dark"] .orbit__mark {
+  filter: brightness(0) invert(90%) sepia(16%) saturate(380%) hue-rotate(345deg);
+}
+
+/* FAQ */
+html[data-theme="dark"] .faq details::before {
+  background: var(--cream);
+}
+
+html[data-theme="dark"] .faq summary:hover .faq__icon {
+  border-color: var(--cream);
+}
+
+html[data-theme="dark"] .faq details[open] .faq__icon {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--forest);
+}
+
+/* Láser lab */
+html[data-theme="dark"] .lab__session {
+  border-color: var(--cream);
+  color: var(--cream);
+}
+
+html[data-theme="dark"] .lab__session:hover {
+  background: var(--cream);
+  color: var(--forest);
+}
+
+html[data-theme="dark"] .lab__reset:hover {
+  color: var(--cream);
+}
+
+html[data-theme="dark"] .lab__meter span {
+  background: linear-gradient(90deg, #4f8b5b, #9df5b4, var(--gold));
+}
+
+html[data-theme="dark"] .lab__frame {
+  box-shadow:
+    0 50px 90px -40px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(243, 229, 201, 0.1);
+}
+
+html[data-theme="dark"] .lab.is-complete [data-lab-percent] {
+  color: #9df5b4;
+}
+
+/* Cursor */
+html[data-theme="dark"] .cursor-dot {
+  background: var(--cream);
+}
+
+html[data-theme="dark"] .cursor {
+  border-color: rgba(243, 229, 201, 0.5);
+}
+
+html[data-theme="dark"] .cursor.is-hover {
+  border-color: rgba(243, 229, 201, 0.25);
+  background: rgba(243, 229, 201, 0.08);
+}
+
+/* Botón flotante */
+html[data-theme="dark"] .fab {
+  background: var(--cream);
+  color: var(--forest);
+}
+
+html[data-theme="dark"] .fab__icon::before {
+  border-color: rgba(243, 229, 201, 0.35);
+}
+
+/* Confianza */
+html[data-theme="dark"] .trust__stars {
+  color: rgba(243, 229, 201, 0.2);
+}
+
+/* El asistente de valoración mantiene su hoja clara */
+html[data-theme="dark"] .assess {
+  --ink-muted: rgba(21, 45, 26, 0.72);
+  --ink-faint: rgba(21, 45, 26, 0.62);
+  --line: rgba(21, 45, 26, 0.16);
+  --line-soft: rgba(21, 45, 26, 0.09);
+  color: var(--forest);
+}
+
+html[data-theme="dark"] .assess .button--primary {
+  background: var(--forest);
+  color: var(--cream);
+}
+
+html[data-theme="dark"] .assess .button--primary .button__icon {
+  background: rgba(243, 229, 201, 0.13);
+}
+
+/* Páginas interiores */
+html[data-theme="dark"] .page-hero__crumbs a:hover {
+  color: var(--cream);
+}

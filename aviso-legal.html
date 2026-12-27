@@ -12,7 +12,9 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/legal.css">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('bee-theme')}catch(e){}var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'dark':'light';var m=document.querySelector('meta[name=theme-color]');if(m&&d)m.content='#0a170d';})();</script>
+  <link rel="stylesheet" href="css/legal.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -22,8 +24,8 @@
       <img class="legal-header__logo" src="assets/logo-lockup.svg" width="2549" height="772" alt="Bee Láser Remove">
     </a>
     <a class="legal-header__back" href="index.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-      <span>Volver al inicio</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    <span>Volver al inicio</span>
     </a>
   </header>
 
@@ -126,10 +128,15 @@
         <a href="aviso-legal.html">Aviso legal</a>
         <a href="privacidad.html">Privacidad</a>
         <a href="index.html#contacto">Contacto</a>
+        <button class="legal-footer__theme" type="button" data-theme-toggle>
+          <span class="footer__theme-icon" aria-hidden="true"></span>
+          <span data-theme-label>Modo oscuro</span>
+        </button>
       </div>
     </div>
   </footer>
 
   <script>document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });</script>
+  <script>document.querySelectorAll('[data-theme-toggle]').forEach(function(b){var r=document.documentElement;function s(){var d=r.dataset.theme==='dark';b.setAttribute('aria-pressed',d);var l=b.querySelector('[data-theme-label]');if(l)l.textContent=d?'Modo claro':'Modo oscuro';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#0a170d':'#152d1a';}s();b.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';function a(){r.dataset.theme=n;try{localStorage.setItem('bee-theme',n)}catch(e){}s();}if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(a);else a();});});</script>
 </body>
 </html>

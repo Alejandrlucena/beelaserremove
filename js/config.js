@@ -31,4 +31,21 @@ window.BEE_SITE = {
 
   // Horario o nota de atención. Déjalo vacío para usar el texto por defecto.
   hours: "",
+
+  // Opiniones REALES de clientes (por ejemplo, copiadas de Google o Instagram
+  // con su permiso). Mientras la lista esté vacía, la sección no se muestra.
+  // Formato:
+  //   { text: "Texto de la opinión", author: "Nombre o iniciales", detail: "Eliminación de tatuaje" },
+  testimonials: [
+  ],
+
+  // Valoración de Google REAL (déjalo vacío si no quieres mostrarla).
+  // Ejemplo: googleRating: "4,9", googleReviews: "87", googleReviewsUrl: "https://g.page/r/..."
+  googleRating: "",
+  googleReviews: "",
+  googleReviewsUrl: "",
+
+  // Disponibilidad REAL de citas de valoración. Mantenlo al día o déjalo vacío.
+  // Ejemplo: "Próximas valoraciones disponibles esta semana"
+  availability: "",
 };

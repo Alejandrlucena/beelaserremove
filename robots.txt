@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://beelaserremove.com/sitemap.xml
+Sitemap: https://alejandrlucena.github.io/beelaserremove/sitemap.xml
