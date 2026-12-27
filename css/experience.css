@@ -550,6 +550,52 @@
   cursor: none;
 }
 
+/* El cursor vive en la capa superior (popover) para verse también sobre los diálogos */
+.cursor[popover],
+.cursor-dot[popover] {
+  right: auto;
+  bottom: auto;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+}
+
+.cursor[popover] {
+  background: transparent;
+}
+
+.cursor[popover].is-hover {
+  background: rgba(21, 45, 26, 0.08);
+}
+
+.cursor[popover].on-dark.is-hover {
+  background: rgba(243, 229, 201, 0.1);
+}
+
+.cursor-dot[popover] {
+  border: 0;
+}
+
+/* Navegadores sin popover: dentro del diálogo se usa el puntero del sistema */
+.has-cursor.assess-open .cursor:not([popover]),
+.has-cursor.assess-open .cursor-dot:not([popover]) {
+  opacity: 0;
+}
+
+.has-cursor.assess-open:not(.cursor-top-layer),
+.has-cursor.assess-open:not(.cursor-top-layer) dialog {
+  cursor: auto;
+}
+
+.has-cursor.assess-open:not(.cursor-top-layer) dialog :is(a, button, label) {
+  cursor: pointer;
+}
+
+.has-cursor.cursor-top-layer dialog,
+.has-cursor.cursor-top-layer dialog :not(input, textarea) {
+  cursor: none;
+}
+
 /* ---------- Spotlight on dark sections ---------- */
 
 .section--dark,
@@ -1406,67 +1452,40 @@ html.assess-open {
   background: conic-gradient(#1b1f24 0 50%, #c0392b 50% 70%, #2980b9 70% 100%);
 }
 
-.assess__drop {
-  position: relative;
+.assess__tip {
   display: grid;
-  min-height: 210px;
-  place-items: center;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 18px 20px;
   border: 1px dashed rgba(21, 45, 26, 0.35);
   border-radius: 20px;
-  overflow: hidden;
-  text-align: center;
-  cursor: pointer;
-  transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
-}
-
-.assess__drop:hover {
-  border-color: var(--forest);
   background: rgba(21, 45, 26, 0.03);
 }
 
-.assess__drop input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.assess__drop-empty {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  max-width: 320px;
-  padding: 24px;
-}
-
-.assess__drop-empty svg {
-  width: 30px;
-  height: 30px;
+.assess__tip svg {
+  width: 26px;
+  height: 26px;
+  margin-top: 2px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.2;
 }
 
-.assess__drop-empty strong {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 400;
-}
-
-.assess__drop-empty small {
+.assess__tip p {
+  margin: 0;
   color: var(--ink-muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
-.assess__drop.has-photo .assess__drop-empty {
-  display: none;
-}
-
-.assess__preview {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
+.assess__tip strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
 }
 
 .assess__fields {

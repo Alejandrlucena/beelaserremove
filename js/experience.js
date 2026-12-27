@@ -928,6 +928,23 @@
     dot.setAttribute("aria-hidden", "true");
     document.body.append(ring, dot);
 
+    // Popover = capa superior: el cursor se ve incluso sobre <dialog> modales
+    const canPopover = typeof ring.showPopover === "function";
+    const raise = () => {
+      if (!canPopover) return;
+      [ring, dot].forEach((el) => {
+        if (el.matches(":popover-open")) el.hidePopover();
+        el.showPopover();
+      });
+    };
+    if (canPopover) {
+      ring.popover = "manual";
+      dot.popover = "manual";
+      document.documentElement.classList.add("cursor-top-layer");
+      raise();
+      document.addEventListener("bee:top-layer", raise);
+    }
+
     const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
     const current = { x: target.x, y: target.y };
     let shown = false;
@@ -945,13 +962,18 @@
 
       const el = event.target instanceof Element ? event.target : null;
       const overLab = el?.closest(".lab__canvas");
-      const onDark = el?.closest(".section--dark, .site-footer, .marquee, .mobile-menu");
-      const interactive = el?.closest("a, button, summary");
+      // El diálogo (claro) manda sobre la sección oscura en la que está anidado
+      const surface = el?.closest(".section--dark, .site-footer, .marquee, .mobile-menu, dialog");
+      const onDark = surface && surface.tagName !== "DIALOG";
+      const interactive = el?.closest("a, button, summary, label, [role='button']");
 
       ring.classList.toggle("is-hidden", Boolean(overLab));
       dot.classList.toggle("is-hidden", Boolean(overLab));
       ring.classList.toggle("on-dark", Boolean(onDark));
       dot.classList.toggle("on-dark", Boolean(onDark));
+      const onLight = surface?.tagName === "DIALOG";
+      ring.classList.toggle("on-light", onLight);
+      dot.classList.toggle("on-light", onLight);
       ring.classList.toggle("is-hover", Boolean(interactive));
     }, { passive: true });
 
@@ -1698,13 +1720,9 @@
     const back = form.querySelector("[data-assess-back]");
     const next = form.querySelector("[data-assess-next]");
     const nextLabel = form.querySelector("[data-next-label]");
-    const photoInput = form.querySelector("[data-photo]");
-    const preview = form.querySelector("[data-preview]");
     const summary = form.querySelector("[data-summary]");
     const shareHint = form.querySelector("[data-share-hint]");
     let step = 0;
-    let photo = null;
-    let previewUrl = "";
 
     const typeNames = { tattoo: "eliminación de un tatuaje", micro: "eliminación de micropigmentación", facial: "un tratamiento facial" };
 
@@ -1727,18 +1745,10 @@
       add("Tratado antes con láser", value("before"));
       add("Objetivo", value("goal"));
       if (form.notes.value.trim()) add("Comentarios", form.notes.value.trim());
-      if (photo) lines.push("(Te adjunto una foto)");
       return lines.join("\n");
     };
 
-    const canShareFile = () => {
-      if (!photo || !navigator.canShare) return false;
-      try {
-        return navigator.canShare({ files: [photo] });
-      } catch (e) {
-        return false;
-      }
-    };
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
 
     const render = () => {
       steps.forEach((el, i) => el.classList.toggle("is-active", i === step));
@@ -1746,13 +1756,8 @@
       back.style.visibility = step === 0 ? "hidden" : "visible";
       if (step === 3) {
         summary.textContent = buildMessage();
-        const sharing = canShareFile();
         nextLabel.textContent = "Enviar por WhatsApp";
-        shareHint.textContent = photo
-          ? (sharing
-            ? "Al enviar, elige WhatsApp: la foto y el mensaje irán juntos."
-            : "Se abrirá WhatsApp con el mensaje. Adjunta allí la foto que has elegido.")
-          : "Se abrirá WhatsApp con este mensaje listo para enviar.";
+        shareHint.textContent = "Se abrirá nuestro chat de WhatsApp con este mensaje listo. Si quieres enviarnos fotos, adjúntalas ahí.";
       } else {
         nextLabel.textContent = step === 2 ? "Revisar mensaje" : "Continuar";
       }
@@ -1763,10 +1768,6 @@
 
     const open = (preset) => {
       form.reset();
-      photo = null;
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      preview.hidden = true;
-      form.querySelector("[data-drop]").classList.remove("has-photo");
       if (preset) {
         const radio = form.querySelector(`[name="type"][value="${preset}"]`);
         if (radio) radio.checked = true;
@@ -1774,6 +1775,7 @@
       visibleGroups();
       step = preset ? 1 : 0;
       dialog.showModal();
+      document.dispatchEvent(new Event("bee:top-layer"));
       document.documentElement.classList.add("assess-open");
       requestAnimationFrame(() => dialog.classList.add("is-open"));
       render();
@@ -1785,19 +1787,15 @@
       setTimeout(() => dialog.close(), reduceMotion ? 0 : 350);
     };
 
-    const send = async () => {
-      const text = buildMessage();
-      if (canShareFile()) {
-        try {
-          await navigator.share({ files: [photo], text });
-          close();
-          return;
-        } catch (e) {
-          if (e && e.name === "AbortError") return;
-        }
-      }
-      window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    const send = () => {
+      const url = `https://wa.me/${number}?text=${encodeURIComponent(buildMessage())}`;
       close();
+      if (isTouch) {
+        // En móvil, navegar en la misma pestaña abre la app de WhatsApp directamente en nuestro chat.
+        window.location.href = url;
+        return;
+      }
+      window.open(url, "_blank", "noopener");
     };
 
     document.querySelectorAll("[data-assess]").forEach((btn) => {
@@ -1814,17 +1812,6 @@
         next.disabled = false;
         if (step === 0) setTimeout(() => { step = 1; render(); }, reduceMotion ? 0 : 260);
       }
-    });
-
-    photoInput.addEventListener("change", () => {
-      const file = photoInput.files?.[0];
-      if (!file || !file.type.startsWith("image/")) return;
-      photo = file;
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      previewUrl = URL.createObjectURL(file);
-      preview.src = previewUrl;
-      preview.hidden = false;
-      form.querySelector("[data-drop]").classList.add("has-photo");
     });
 
     next.addEventListener("click", () => {

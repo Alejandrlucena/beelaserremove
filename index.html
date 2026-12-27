@@ -38,9 +38,9 @@
   <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css?v=4">
-  <link rel="stylesheet" href="css/experience.css?v=10">
+  <link rel="stylesheet" href="css/experience.css?v=12">
   <link rel="stylesheet" href="css/pages.css?v=7">
-  <link rel="stylesheet" href="css/dark.css?v=3">
+  <link rel="stylesheet" href="css/dark.css?v=4">
   <meta name="color-scheme" content="light dark">
   <script type="application/ld+json">
     {
@@ -213,7 +213,7 @@
   <script>(function(){var r=document.documentElement,t;r.classList.add('js');try{t=localStorage.getItem('bee-theme')}catch(e){}var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'dark':'light';})();</script>
   <script src="js/config.js"></script>
   <script src="js/main.js" defer></script>
-  <script src="js/experience.js?v=10" defer></script>
+  <script src="js/experience.js?v=12" defer></script>
   <script type="importmap">
     {
       "imports": {
@@ -1026,16 +1026,11 @@
         </fieldset>
 
         <fieldset class="assess__step" data-step="2">
-          <legend>Una foto nos ayuda mucho <small>(opcional)</small></legend>
-          <label class="assess__drop" data-drop>
-            <input type="file" name="photo" accept="image/*" data-photo>
-            <span class="assess__drop-empty">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-              <strong>Haz o sube una foto</strong>
-              <small>Con buena luz y de cerca. No se sube a ningún servidor: solo la verás tú hasta que la envíes.</small>
-            </span>
-            <img class="assess__preview" alt="Vista previa de tu foto" data-preview hidden>
-          </label>
+          <legend>Unos últimos detalles</legend>
+          <div class="assess__tip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <p><strong>¿Tienes fotos? Envíalas por WhatsApp.</strong> Cuando se abra la conversación, adjúntalas en el chat junto al mensaje: con buena luz y de cerca nos ayudan mucho a valorarlo.</p>
+          </div>
           <div class="assess__fields">
             <label class="assess__field"><span>Tu nombre</span><input type="text" name="name" autocomplete="given-name" placeholder="Cómo te llamas"></label>
             <label class="assess__field"><span>¿Algo más?</span><textarea name="notes" rows="2" placeholder="Tamaño aproximado, dudas, disponibilidad…"></textarea></label>

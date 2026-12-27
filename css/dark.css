@@ -228,6 +228,20 @@ html[data-theme="dark"] .trust__stars {
   color: rgba(243, 229, 201, 0.2);
 }
 
+/* Sobre superficies claras (el asistente) el cursor vuelve a verde */
+html[data-theme="dark"] .cursor.on-light {
+  border-color: rgba(21, 45, 26, 0.45);
+}
+
+html[data-theme="dark"] .cursor.on-light.is-hover {
+  border-color: rgba(21, 45, 26, 0.2);
+  background: rgba(21, 45, 26, 0.08);
+}
+
+html[data-theme="dark"] .cursor-dot.on-light {
+  background: var(--forest);
+}
+
 /* El asistente de valoración mantiene su hoja clara */
 html[data-theme="dark"] .assess {
   --ink-muted: rgba(21, 45, 26, 0.72);
