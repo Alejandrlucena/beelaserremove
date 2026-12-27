@@ -1298,6 +1298,12 @@ html.assess-open {
   border: 0;
 }
 
+/* El foco se mueve al paso solo para lectores de pantalla: sin contorno visible */
+.assess__step:focus,
+.assess__step:focus-visible {
+  outline: none;
+}
+
 .assess__step.is-active {
   display: block;
   animation: assessIn 0.5s var(--ease-out) both;
